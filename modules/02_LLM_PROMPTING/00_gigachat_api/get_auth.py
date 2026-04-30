@@ -5,7 +5,6 @@ import requests
 url = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
 cert_path = '/etc/ssl/certs/ca-certificates.crt'
 
-
 payload={
   'scope': 'GIGACHAT_API_PERS'
 }
