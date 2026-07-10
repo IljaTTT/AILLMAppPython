@@ -1,9 +1,9 @@
 from openai import OpenAI
 
 
-API_KEY = "..."
-BASE_URL = "https://api.mistral.ai/v1"
-MODEL_NAME = "mistral-small-latest"
+API_KEY = "MDE5ZGQ4MzMtYzZkMC03NWI5LTk2YWQtYmIwODY1OTUyOTI1OmUyNDQxNTIxLTA4OGYtNDFjNy05NDA1LTk4ZmZkYTZkYjNiYQ=="
+BASE_URL = "https://api.deepseek.com/v1"
+MODEL_NAME = "deepseek-chat"
 
 
 client = OpenAI(

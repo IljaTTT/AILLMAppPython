@@ -1,19 +1,25 @@
-import time
-
+import time, os
+from langchain_gigachat.chat_models import GigaChat
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_mistralai import ChatMistralAI
 from langchain_core.messages import HumanMessage, trim_messages
+from dotenv import find_dotenv, load_dotenv
 
 
+load_dotenv(find_dotenv())
 DEFAULT_SESSION_ID = "default"
 chat_history = InMemoryChatMessageHistory()
 
+if "GIGACHAT_CREDENTIALS" not in os.environ:
+    os.environ["GIGACHAT_CREDENTIALS"] = 'MDE5ZGQ4MzMtYzZkMC03NWI5LTk2YWQtYmIwODY1OTUyOTI1OjhiOTk4ZDlmLTk3YjYtNDcyMy1hODYyLWQxZTUwYjFiNzFiOQ=='
 
-llm = ChatMistralAI(
-    model="mistral-large-latest",
+
+llm = GigaChat(
     temperature=0,
-    mistral_api_key="..."
+    verify_ssl_certs=False,
+    timeout=6000,
+    model="GigaChat-Pro"
 )
 
 trimmer = trim_messages(

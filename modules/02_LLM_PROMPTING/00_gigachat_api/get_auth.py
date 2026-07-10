@@ -3,7 +3,7 @@ from langchain_community.callbacks.fiddler_callback import RESPONSE
 from creds import *
 import requests
 url = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
-cert_path = '/etc/ssl/certs/ca-certificates.crt'
+
 
 payload={
   'scope': 'GIGACHAT_API_PERS'

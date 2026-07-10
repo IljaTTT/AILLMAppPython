@@ -1,9 +1,9 @@
 from openai import OpenAI
 
 
-API_KEY = "..."
+API_KEY = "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"
 BASE_URL = "https://openrouter.ai/api/v1"
-MODEL_NAME = "meta-llama/llama-3.3-8b-instruct:free"
+MODEL_NAME = "nvidia/nemotron-3-nano-30b-a3b:free"
 
 
 client = OpenAI(

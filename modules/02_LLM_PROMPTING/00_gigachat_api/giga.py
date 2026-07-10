@@ -7,8 +7,9 @@ os.environ['SSL_CERT_FILE'] = cert_path
 giga = GigaChat(
     credentials=authorization_key,
     model='GigaChat-2',
+    verify_ssl_certs=False
+
 )
 
 response = giga.chat("Как посмотреть сколько токенов осталось?")
 print(response.choices[0].message.content)
-

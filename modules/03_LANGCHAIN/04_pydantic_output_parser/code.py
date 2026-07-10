@@ -1,19 +1,30 @@
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
-from langchain_mistralai import ChatMistralAI
+from langchain_gigachat.chat_models import GigaChat
+import getpass
+import os
+from dotenv import find_dotenv, load_dotenv
 
-llm = ChatMistralAI(
-    model="mistral-large-latest",
+load_dotenv(find_dotenv())
+
+if "GIGACHAT_CREDENTIALS" not in os.environ:
+    os.environ["GIGACHAT_CREDENTIALS"] = 'MDE5ZGQ4MzMtYzZkMC03NWI5LTk2YWQtYmIwODY1OTUyOTI1OjQ4NjhlODZjLWUzYzYtNDMxMS1iYzhhLThjMzM2M2VmMWNlMw=='#getpass.getpass("Credentials от GigaChat")
+
+
+llm = GigaChat(
     temperature=0,
-    mistral_api_key="..."
+    verify_ssl_certs=False,
+    timeout=6000,
+    model="GigaChat-2"
 )
 
 
 class Person(BaseModel):
-    firstname: str = Field(description="fullname of hero")
-    lastname: str = Field(description="fullname of hero")
-    age: int = Field(description="age of hero")
+    firstName: str = Field(description="Имя героя")
+    lastName: str = Field(description="Фамилия героя")
+    age: int = Field(description="Возраст героя в годах. (восемнацдцателетним -> 18)")
+    dream: str = Field(description="Мечта или желание героя", default="Не указано")
 
 
 parser = PydanticOutputParser(pydantic_object=Person)
@@ -29,6 +40,5 @@ prompt_value = prompt_template.invoke(
         "user_query": "Генрих Смит был восемнацдцателетним юношей, мечтающим уехать в город"
     }
 )
-
 answer = llm.invoke(prompt_value.to_messages())
 print(parser.invoke(answer))

@@ -1,0 +1,23 @@
+import certifi
+import ssl
+from gigachat import GigaChat
+import urllib3
+urllib3.disable_warnings()
+
+ACCESS_TOKEN = 'eyJjdHkiOiJqd3QiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.Q4Y5mFgC-rXYV9tcERoOYenYEtB1r4_j2_Nk6Hx3bSAhV3F2Zgw1Bkj9vKAyIlmSPSIghBLuKHZ1TIW-J4WkUzbqHmFHeOQ6_kkC5KIQKstZwq9G-XrUDOHrFCesCvc0u6PzxIpGDr2Fq1i5jW8fHbsq2ur6YO_hJ8HNP-4WkPvfcUbSlLbCoOD932Ysf_WUFkEPG6zOqzZB-xxOp36r6ROd7Noz1pAbQj_VwoxtXT9qxGt_1sgUQKoXInT710oNcPz5JJcR42vkXAyHY-JYTD_kAbbG9hdVYTT3VPm0uZMmDtwPYWm5s7zWoEBMdPjuAhfH0cqwUUxYCed7F2SFfA.vXpSR1NRENlSW53dwztw2Q.gIU-sfcFQy55s-tW_4JAxD2YyR2Vctq3Kj30CF7PJjd80DGMk_MNlpumWfMpY6Nvyx_8LgSpgatefQzva64hr0p--1LXRv9v9IZiYytEblVIejUIyESJJqZlnyOtKRYGbhWwzRH_Wx0jQBZpSOVutpASgUPOKk_QIC8nBrHRoyYis5K7VJ3DHka1glbwvQ5gJQPp5ZinOMh3sWuH_N89uFVpXrkBWWCU7VzJ8RW4OaCUtrC6PBZfCyzjkrktZtXgG2VMZj-NU0p3ZA_USVRvdBBFr8QRfAuk8gQchBlVzb8oxbOxIshASgq6iNbuoExBYcWooa9rbZp3fwAgCz52UhrJ169xjAKRi-C9dBXdjaWbz6shrDREVVXlqvlE_wDRk16Mop6HqkIu1CsqEAVKohyG_X60KSNcMwFGOTq7hqVesq2YlC97EP9HTQCoaCKcUx6sdjHpYRpfIdwojOJ6ujjNrV2N-6XyecvMDCEMSWyUKB0C5slzoJE6htE8dPW4uMqxc-S-zIvFTZVHu-KH0yatmQBM5ARDPGrBQ3SrfZPLq5IcL0TF-KMvP_BjR6F-VR1MivxrPNNCYAMgjh6vgIkGluf_-Lth_lBLGSEa7tQGgfXXsz6sylSEQ4gI2bAgIa0aHbr17C7SRqPnFT6sz7k8WJC_HT4A0OdEVgVrst88FouUyNxfGTAIGNV4xkFgmG06jfcbzTz9HnUgZeHkv3S7oZOwCQkOtRRDAHCub-Y.gXwbzRes7R5Nv61J8G3xsG-9dhs4odoQVigWNh8b-QE'
+
+import certifi
+import httpx
+from gigachat import GigaChat
+
+# Используем сертификаты из certifi (которые уже работают)
+http_client = httpx.Client(verify=certifi.where())
+
+with GigaChat(
+    credentials=ACCESS_TOKEN,
+    model='GigaChat-2',
+    http_client=http_client,
+    verify_ssl_certs=False
+) as giga:
+    response = giga.chat("Какие факторы влияют на стоимость страховки на дом?")
+    print(response.choices[0].message.content)

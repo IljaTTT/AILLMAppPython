@@ -1,10 +1,21 @@
 from pydantic import BaseModel, Field
-from langchain_mistralai import ChatMistralAI
+from langchain_deepseek import ChatDeepSeek
+import os
+from pydantic import BaseModel, Field
+from langchain_openai import ChatOpenAI
 
-llm = ChatMistralAI(
-    model="mistral-large-latest",
+# ========== ВСТАВЬТЕ ВАШ API КЛЮЧ ЗДЕСЬ ==========
+# ================================================
+# Инициализация через OpenRouter
+llm = ChatOpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    model="deepseek/deepseek-chat",  # или "deepseek/deepseek-coder"
     temperature=0,
-    mistral_api_key="..."
+    api_key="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",
+    default_headers={
+        "HTTP-Referer": "http://localhost:3000",  # Для идентификации приложения
+        "X-Title": "My AI App",  # Название вашего приложения
+    }
 )
 
 

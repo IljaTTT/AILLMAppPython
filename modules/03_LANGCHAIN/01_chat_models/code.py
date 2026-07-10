@@ -20,14 +20,14 @@ messages_2 = [
 
 # Standard
 ai_message = llm.invoke(messages_1)
-print(ai_message.content)
+print(f'ai_message.content: {ai_message.content}')
 
 # Stream
 for message_chunk in llm.stream(messages_1):
-    print(message_chunk.content, end="")
+    print(f'message_chunk.content: "{message_chunk.content}"', end="")
 print()
 
 # Batch
 ai_message_1, ai_message_2 = llm.batch([messages_1, messages_2])
-print(ai_message_1.content)
-print(ai_message_2.content)
+print(f'ai_message_1.content: {ai_message_1.content}')
+print(f'ai_message_2.content: {ai_message_2.content}')
