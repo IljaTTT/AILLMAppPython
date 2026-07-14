@@ -13,7 +13,6 @@ load_dotenv(find_dotenv())
 if "GIGACHAT_CREDENTIALS" not in os.environ:
     os.environ["GIGACHAT_CREDENTIALS"] = 'MDE5ZGQ4MzMtYzZkMC03NWI5LTk2YWQtYmIwODY1OTUyOTI1OjhiOTk4ZDlmLTk3YjYtNDcyMy1hODYyLWQxZTUwYjFiNzFiOQ=='
 
-
 llm = GigaChat(
     temperature=0,
     verify_ssl_certs=False,

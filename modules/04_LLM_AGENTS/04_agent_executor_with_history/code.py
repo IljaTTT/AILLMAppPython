@@ -36,12 +36,6 @@ def cancel_order(order_id: str) -> str:
 tools = [get_order_status, cancel_order]
 
 
-llm = ChatMistralAI(
-    model="mistral-large-latest",
-    mistral_api_key="..."
-)
-
-
 prompt = ChatPromptTemplate.from_messages(
     [
         ("system", (
