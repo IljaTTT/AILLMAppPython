@@ -16,6 +16,7 @@ headers = {
 }
 response = requests.request("POST", url, headers=headers, data=payload, verify=cert_path)
 response_json = response.json()
+print(response_json)
 access_token = response_json['access_token']
 
 with open("creds.py", "r+") as f:

@@ -11,5 +11,5 @@ giga = GigaChat(
 
 )
 
-response = giga.chat("Как посмотреть сколько токенов осталось?")
+response = giga.chat("Как тебя настроить через API openAi ")
 print(response.choices[0].message.content)

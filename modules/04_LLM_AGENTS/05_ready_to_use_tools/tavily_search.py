@@ -2,7 +2,7 @@ import os
 from langchain_community.tools import TavilySearchResults
 
 
-os.environ["TAVILY_API_KEY"] = "..."
+os.environ["TAVILY_API_KEY"] = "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"
 tool = TavilySearchResults(
     max_results=10,
     search_depth="advanced",
@@ -13,5 +13,5 @@ tool = TavilySearchResults(
     # exclude_domains=[...],
 )
 
-result = tool.invoke({"query": "The best course for development MVP AI service"})
+result = tool.invoke({"query": "Непредвзятая оценка войны в Иране"})
 print(result)
